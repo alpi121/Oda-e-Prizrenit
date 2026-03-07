@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="sq">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="odaprizrenit.png">
+    <title>Oda e Ndërmarrësve dhe Zejtarëve të Prizrenit | Zyrtare</title>
+    <meta name="description"
+        content="Faqja zyrtare e Odës së Prizrenit. Mbrojmë interesat e bizneseve, promovojmë zejtarinë dhe zhvillojmë ndërmarrësinë në bashkëpunim me Odën e Koblenzit, Gjermani.">
+    <meta name="keywords"
+        content="Oda e Prizrenit, Zejtarët Prizren, Afrim Tejeci, Bizneset Prizren, Ndërmarrësia Kosovë">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://odanzprizrenit.com/">
+    <meta property="og:title" content="Oda e Ndërmarrësve dhe Zejtarëve të Prizrenit">
+    <meta property="og:description" content="Zhvillojmë Zejtarinë dhe Ndërmarrësinë në qytetin e Prizrenit.">
+    <meta property="og:image" content="https://odanzprizrenit.com/logo.png">
+    <meta name="google-site-verification" content="LEZVcVpmvs76r5gtdZEvT34HER14K2eHsfLuwi4wsiU" />
+
+    <meta http-equiv="content-language" content="sq">
+
+    <style>
+        .video-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 20px 30px rgba(37, 99, 235, 0.1);
+            background: var(--dark-blue);
+            aspect-ratio: 16 / 9;
+            /* Keeps the perfect video shape */
+        }
+
+        .video-container video,
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            display: block;
+            border: none;
+        }
+
+        :root {
+            --brand-blue: #2563eb;
+            --dark-blue: #1e3a8a;
+            --soft-blue: #eff6ff;
+            --accent-red: #ef4444;
+            --white: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        }
+
+        html,
+        body {
+            color: var(--text-main);
+            background-color: var(--white);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Initial States for Intersection Observer */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.95);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal-fade {
+            opacity: 0;
+            transition: opacity 0.8s ease-in;
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(-30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+
+        /* Active State */
+        .active.reveal-up,
+        .active.reveal-scale,
+        .active.reveal-right,
+        .active.reveal-left {
+            opacity: 1;
+            transform: translate(0) scale(1);
+        }
+
+        .active.reveal-fade {
+            opacity: 1;
+        }
+
+        /* Delays */
+        .delay-100 {
+            transition-delay: 100ms;
+        }
+
+        .delay-200 {
+            transition-delay: 200ms;
+        }
+
+        .delay-300 {
+            transition-delay: 300ms;
+        }
+
+        .delay-400 {
+            transition-delay: 400ms;
+        }
+
+        /* Navigation */
+        nav {
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--brand-blue);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            color: var(--white);
+            text-decoration: none;
+            font-size: 1.1rem;
+            letter-spacing: -0.025em;
+        }
+
+        .logo img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--white);
+            background: var(--white);
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.85);
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-block;
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a:active {
+            transform: translateY(0) scale(0.95);
+        }
+
+        .nav-links a.nav-btn {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 8px 20px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: var(--white);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-links a.nav-btn:hover {
+            background: var(--white);
+            color: var(--brand-blue);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            border-color: var(--white);
+        }
+
+        /* Mobile Menu Button */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.8rem;
+            cursor: pointer;
+            z-index: 1001;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 180px 2rem 120px 2rem;
+            max-width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            z-index: 1;
+            overflow: hidden;
+            background-color: #f8fafc;
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, rgba(248, 250, 252, 0) 0%, rgba(248, 250, 252, 1) 100%);
+            z-index: -1;
+        }
+
+        .hero>* {
+            animation: fadeInUp 0.8s cubic-bezier(0.5, 0, 0, 1) forwards;
+            opacity: 0;
+        }
+
+        .hero-tag {
+            animation-delay: 0.1s;
+        }
+
+        .hero h1 {
+            animation-delay: 0.2s;
+        }
+
+        .hero p {
+            animation-delay: 0.3s;
+        }
+
+        .btn-primary {
+            animation-delay: 0.4s;
+        }
+
+        .hero-stats {
+            animation-delay: 0.6s;
+        }
+
+        .scroll-indicator {
+            animation-delay: 1s;
+        }
+
+        .hero-tag {
+            background: rgba(37, 99, 235, 0.08);
+            color: var(--brand-blue);
+            padding: 10px 24px;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2.5rem;
+            border: 1px solid rgba(37, 99, 235, 0.15);
+        }
+
+        .hero h1 {
+            font-size: clamp(3.2rem, 7vw, 5.5rem);
+            font-weight: 900;
+            color: var(--dark-blue);
+            line-height: 1.05;
+            margin-bottom: 2rem;
+            letter-spacing: -0.03em;
+            max-width: 900px;
+        }
+
+        .hero h1 span {
+            color: var(--brand-blue);
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero h1 span::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            left: -2%;
+            width: 104%;
+            height: 30%;
+            background: rgba(37, 99, 235, 0.15);
+            z-index: -1;
+            border-radius: 4px;
+        }
+
+        .hero p {
+            font-size: clamp(1.2rem, 2.5vw, 1.4rem);
+            color: var(--text-muted);
+            max-width: 700px;
+            margin-bottom: 3.5rem;
+            line-height: 1.6;
+        }
+
+        /* Hero Statistics */
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 4rem;
+            padding: 2rem 3rem;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            max-width: 800px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--brand-blue);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            margin-top: 4rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+
+        .scroll-indicator:hover {
+            opacity: 1;
+        }
+
+        .mouse {
+            width: 26px;
+            height: 40px;
+            border: 2px solid var(--text-muted);
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .wheel {
+            width: 4px;
+            height: 8px;
+            background: var(--brand-blue);
+            border-radius: 2px;
+            position: absolute;
+            top: 6px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: scroll-wheel 2s infinite;
+        }
+
+        @keyframes scroll-wheel {
+            0% {
+                top: 6px;
+                opacity: 1;
+            }
+
+            100% {
+                top: 20px;
+                opacity: 0;
+            }
+        }
+
+        .scroll-text {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-primary {
+            background-color: var(--brand-blue);
+            color: var(--white);
+            padding: 16px 36px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 12px;
+            transition: 0.3s;
+            box-shadow: 0 10px 20px -5px rgba(37, 99, 235, 0.3);
+            display: inline-block;
+        }
+
+        /* Grid System for About Us */
+        section {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 3.5rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            color: var(--dark-blue);
+            letter-spacing: -0.03em;
+            margin-bottom: 0.5rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            padding: 50px 40px;
+            background: #ffffff;
+            border: 1px solid rgba(203, 213, 225, 0.6);
+            border-radius: 28px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--brand-blue), var(--dark-blue));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.15);
+            border-color: rgba(37, 99, 235, 0.1);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            color: var(--dark-blue);
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .card-label {
+            background: rgba(37, 99, 235, 0.08);
+            color: var(--brand-blue);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(37, 99, 235, 0.15);
+            display: inline-block;
+            align-self: flex-start;
+        }
+
+        /* Utility */
+        .feature-bg {
+            background-color: #f8fafc;
+            background-image: radial-gradient(var(--border-color) 1px, transparent 1px);
+            background-size: 30px 30px;
+            border-radius: 40px;
+            margin: 40px 2rem;
+            padding: 20px 0;
+            border: 1px solid rgba(203, 213, 225, 0.4);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 400px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            margin-top: 20px;
+        }
+
+        footer {
+            padding: 60px 2rem;
+            text-align: center;
+            background-color: var(--dark-blue);
+            color: var(--white);
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 100%;
+                height: 100vh;
+                background: var(--brand-blue);
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                z-index: 1000;
+                gap: 2rem;
+            }
+
+            .nav-links.mobile-active {
+                right: 0;
+            }
+
+            .nav-links a {
+                margin: 0;
+                font-size: 1.5rem;
+            }
+
+            .lang-switch {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+
+            nav {
+                padding: 1rem;
+            }
+        }
+
+        .logo img {
+            width: 55px;
+            height: 55px;
+        }
+
+        /* Social Media Icons */
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .social-links a {
+            color: var(--white);
+            background: rgba(255, 255, 255, 0.1);
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background: var(--brand-blue);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .lang-switch {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-left: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+
+        .lang-switch:hover {
+            background: var(--white);
+            color: var(--brand-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            border-color: var(--white);
+        }
+
+        .lang-switch:active {
+            transform: translateY(0);
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+
+        .photo-item {
+            height: 250px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: 0.3s ease;
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            /* This prevents images from stretching */
+            transition: 0.5s ease;
+        }
+
+        .photo-item:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Sponsors Section */
+        .sponsors-wrapper {
+            overflow: hidden;
+            padding: 40px 0;
+            background: var(--soft-blue);
+            border-radius: 24px;
+            margin: 0 2rem 60px 2rem;
+            position: relative;
+        }
+
+        /* Fade edges for the marquee */
+        .sponsors-wrapper::before,
+        .sponsors-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 100px;
+            height: 100%;
+            z-index: 2;
+        }
+
+        .sponsors-wrapper::before {
+            left: 0;
+            background: linear-gradient(to right, var(--soft-blue), transparent);
+        }
+
+        .sponsors-wrapper::after {
+            right: 0;
+            background: linear-gradient(to left, var(--soft-blue), transparent);
+        }
+
+        .sponsors-marquee {
+            display: flex;
+            width: fit-content;
+            gap: 40px;
+            animation: scroll-sponsors 80s linear infinite;
+        }
+
+        /* Pause animation on hover */
+        .sponsors-wrapper:hover .sponsors-marquee {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll-sponsors {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .sponsor-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 180px;
+            height: 100px;
+            background: var(--white);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .sponsor-item img {
+            max-width: 80%;
+            max-height: 80%;
+            object-fit: contain;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s ease;
+        }
+
+        .sponsor-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .sponsor-item:hover img {
+            filter: grayscale(0%);
+            opacity: 1;
+        }
+
+        /* Full-screen Image Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .modal img {
+            max-width: 90%;
+            max-height: 85%;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="odaprizrenit.png" alt="Logo" width="70px">
+                ODA PRIZRENIT
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle menu" onclick="toggleMobileMenu()">
+                ☰
+            </button>
+            <div class="nav-links" id="navLinks">
+                <a href="#rreth" onclick="toggleMobileMenu()">Rreth Nesh</a>
+                <a href="#video" onclick="toggleMobileMenu()">Video</a>
+                <a href="#departamentet" onclick="toggleMobileMenu()">Departamentet</a>
+                <a href="#galeria" onclick="toggleMobileMenu()">Galeria</a>
+                <a href="#partneret" onclick="toggleMobileMenu()">Partnerët</a>
+                <a href="#kontakt" class="nav-btn" onclick="toggleMobileMenu()">Na Vizitoni</a>
+                <button class="lang-switch" onclick="toggleLanguage(); toggleMobileMenu();" id="langBtn">EN</button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <span class="hero-tag">Partner i HWK Koblenzit, Gjermani</span>
+        <h1>Zhvillojmë <span>Zejtarinë</span> <br>dhe Ndërmarrësinë</h1>
+        <p>Mbrojmë interesat e biznesit dhe fuqizojmë traditën e Zejtarisë.</p>
+        <a href="#kontakt" class="btn-primary">Na Kontaktoni</a>
+
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="wheel"></div>
+            </div>
+            <span class="scroll-text">Zbulo Më Shumë</span>
+        </div>
+    </header>
+
+    <section id="rreth">
+        <div class="section-header reveal-up">
+            <h2>Rreth Nesh</h2>
+        </div>
+        <div class="grid-2">
+            <div class="card reveal-up delay-100">
+                <span class="card-label">Institucioni</span>
+                <h3>Oda e Prizrenit</h3>
+                <p>Oda e Ndërmarrësve dhe Zejtarëve të Prizrenit është një urë lidhëse mes mjeshtërisë tradicionale dhe
+                    tregut modern. Ne punojmë për të forcuar rolin e biznesit si një zë i fuqishëm, duke promovuar
+                    dialogun me institucionet dhe duke krijuar kushte më të mira për zhvillimin ekonomik dhe
+                    formalizimin e veprimtarive zejtare.</p>
+            </div>
+
+            <div class="card reveal-up delay-200">
+                <span class="card-label">Kryetari</span>
+                <h3>Msc. Afrim Tejeci</h3>
+                <p>Si kryetar i Odës, Afrim Tejeci është një nga përfaqësuesit më aktivë të komunitetit të biznesit në
+                    rajon. Me përvojë shumëvjeçare, ai angazhohet vazhdimisht në mbrojtjen e interesave të bizneseve të
+                    vogla dhe të mesme si dhe Zejtarëve, duke synuar një Prizren me ekonomi më të fortë dhe biznese më
+                    konkurruese në tregun global.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="video" style="text-align: center;">
+        <div class="section-header reveal-up">
+            <h2>Video Promovuese</h2>
+            <p style="color: var(--text-muted); margin-top: 10px;">Në bashkëpunim me HWK Koblenz (Gjermani) dhe Dhomën
+                Kombëtare të Zejtarisë (Shqipëri), fuqizojmë zejtarët tanë përmes shkëmbimit të përvojave dhe avancimit
+                profesional. Së bashku po ndërtojmë një të ardhme më të qëndrueshme për sektorin prodhues në Prizren.
+            </p>
+        </div>
+
+        <div class="video-container reveal-scale delay-200">
+            <video id="promoVideo" controls muted playsinline poster="foto-kopertine.jpg">
+                <source src="alks.mp4" type="video/mp4">
+                Shfletuesi juaj nuk e mbështet formatin e videos.
+            </video>
+
+        </div>
+    </section>
+    <section id="galeria">
+        <div class="section-header reveal-up">
+            <h2 id="galeriaTitle">Galeria</h2>
+        </div>
+        <div class="photo-grid">
+            <div class="photo-item reveal-scale delay-100">
+                <img src="akt2.jpeg" alt="Aktiviteti 1" onclick="openModal(this)" style="cursor: pointer;">
+            </div>
+            <div class="photo-item reveal-scale delay-200">
+                <img src="Aktivitet1.jpeg" alt="Aktiviteti 2" onclick="openModal(this)" style="cursor: pointer;">
+            </div>
+            <div class="photo-item reveal-scale delay-300">
+                <img src="akt5.jpeg" alt="Aktiviteti 3" onclick="openModal(this)" style="cursor: pointer;">
+            </div>
+            <div class="photo-item reveal-scale delay-400">
+                <img src="akt6.jpeg" alt="Aktiviteti 4" onclick="openModal(this)" style="cursor: pointer;">
+            </div>
+            <div class="photo-item reveal-scale delay-100">
+                <img src="akt7.jpeg" alt="Aktiviteti 4" onclick="openModal(this)" style="cursor: pointer;">
+            </div>
+            <div class="photo-item reveal-scale delay-200">
+                <img src="akt8.jpeg" alt="Aktiviteti 4" onclick="openModal(this)" style="cursor: pointer;">
+            </div>
+            <div class="photo-item reveal-scale delay-300">
+                <img src="akt9.jpeg" alt="Aktiviteti 4" onclick="openModal(this)" style="cursor: pointer;">
+            </div>
+            <div class="photo-item reveal-scale delay-400">
+                <img src="akt10.jpeg" alt="Aktiviteti 4" onclick="openModal(this)" style="cursor: pointer;">
+            </div>
+        </div>
+    </section>
+    <div class="feature-bg reveal-fade">
+        <section id="departamentet">
+            <div class="section-header reveal-up">
+                <h2>Departamentet Tona</h2>
+            </div>
+            <div class="grid-2" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                <div class="card reveal-left delay-100">
+                    <h3>Gruaja Zejtare</h3>
+                    <p>Mbështetje dhe fuqizim ekonomik për të gjitha ndërmarrëset zejtare gra në qytetin e Prizrenit.
+                    </p>
+                </div>
+                <div class="card reveal-right delay-200">
+                    <h3>Rinia Zejtare</h3>
+                    <p>Inkurajimi i të rinjve për të trashëguar zanatet dhe për të sjellë inovacione teknologjike.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <section id="kontakt">
+        <div class="section-header reveal-up">
+            <h2>Na Vizitoni</h2>
+            <ul class="contact-list">
+                <li><strong>Adresa:</strong> <span>Mehmet Pasha, Sheshi i Lidhjes, Prizren 20000</span></li>
+                <li><strong>Tel:</strong> <a href="tel:+38348119273">+383 48 119 273</a></li>
+                <li><strong>Email:</strong> <a href="mailto:odanzprizrenit@gmail.com">odanzprizrenit@gmail.com</a></li>
+            </ul>
+        </div>
+        <div class="map-container reveal-scale delay-200">
+            <iframe width="100%" height="100%" frameborder="0"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2950.435775791771!2d20.7394!3d42.2104!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1353956f70f80337%3A0xe54d63f019445f18!2sSheshi%20i%20Lidhjes%2C%20Prizren!5e0!3m2!1ssq!2s!4v1700000000000">
+            </iframe>
+        </div>
+    </section>
+
+    <section id="partneret">
+        <div class="section-header reveal-up" style="text-align: center;">
+            <h2>Partnerët</h2>
+        </div>
+        <div class="sponsors-wrapper reveal-up delay-200">
+            <div class="sponsors-marquee">
+                <!-- Set 1 (Original) -->
+                <div class="sponsor-item">
+                    <img src="balkan.jpeg" alt="Partner 1">
+                </div>
+                <div class="sponsor-item">
+                    <img src="hwk.jpeg" alt="Partner 2">
+                </div>
+                <div class="sponsor-item">
+                    <img src="partner.jpeg" alt="Partner 3">
+                </div>
+                <div class="sponsor-item">
+                    <img src="zagreb.jpeg" alt="Partner 4">
+                </div>
+                <div class="sponsor-item">
+                    <img src="zanat.jpeg" alt="Partner 5">
+                </div>
+                <div class="sponsor-item">
+                    <img src="buka.jpeg" alt="Partner 6">
+                </div>
+                <div class="sponsor-item">
+                    <img src="dhoma.jpeg" alt="Partner 7">
+                </div>
+                <div class="sponsor-item">
+                    <img src="hotel.jpeg" alt="Partner 8">
+                </div>
+                <div class="sponsor-item">
+                    <img src="hrvatska.jpeg" alt="Partner 9">
+                </div>
+                <div class="sponsor-item">
+                    <img src="shpdk.jpeg" alt="Partner 10">
+                </div>
+                <div class="sponsor-item">
+                    <img src="shoqta.jpeg" alt="Partner 11">
+                </div>
+                <div class="sponsor-item">
+                    <img src="biznes.jpeg" alt="Partner 12">
+                </div>
+                <div class="sponsor-item">
+                    <img src="venera.jpeg" alt="Partner 13">
+                </div>
+                <div class="sponsor-item">
+                    <img src="gpaz.jpeg" alt="Partner 14">
+                </div>
+                <div class="sponsor-item">
+                    <img src="ccit.jpeg" alt="Partner 15">
+                </div>
+                <div class="sponsor-item">
+                    <img src="grrate.jpeg" alt="Partner 16">
+                </div>
+                <div class="sponsor-item">
+                    <img src="nn.jpeg" alt="Partner 17">
+                </div>
+                <div class="sponsor-item">
+                    <img src="qendrarinore.jpeg" alt="Partner 18">
+                </div>
+                <div class="sponsor-item">
+                    <img src="11 marsi.jpeg" alt="Partner 19">
+                </div>
+                <div class="sponsor-item">
+                    <img src="kompetenca.jpeg" alt="Partner 20">
+                </div>
+                <div class="sponsor-item">
+                    <img src="celina.jpeg" alt="Partner 21">
+                </div>
+                <div class="sponsor-item">
+                    <img src="msim.jpeg" alt="Partner 22">
+                </div>
+                <div class="sponsor-item">
+                    <img src="care.jpeg" alt="Partner 23">
+                </div>
+                <div class="sponsor-item">
+                    <img src="alb.jpeg" alt="Partner 24">
+                </div>
+                <div class="sponsor-item">
+                    <img src="mittel.jpeg" alt="Partner 25">
+                </div>
+                <div class="sponsor-item">
+                    <img src="turk.jpeg" alt="Partner 26">
+                </div>
+                <div class="sponsor-item">
+                    <img src="ulus.jpeg" alt="Partner 27">
+                </div>
+                <div class="sponsor-item">
+                    <img src="shpk.jpeg" alt="Partner 28">
+                </div>
+                <div class="sponsor-item">
+                    <img src="vish.jpeg" alt="Partner 29">
+                </div>
+                <div class="sponsor-item">
+                    <img src="ticaret.jpeg" alt="Partner 30">
+                </div>
+                <div class="sponsor-item">
+                    <img src="Untitled 2.png" alt="Partner 31">
+                </div>
+                <!-- Set 2 (Duplicate for infinite scroll logic) -->
+                <div class="sponsor-item">
+                    <img src="balkan.jpeg" alt="Partner 1">
+                </div>
+                <div class="sponsor-item">
+                    <img src="hwk.jpeg" alt="Partner 2">
+                </div>
+                <div class="sponsor-item">
+                    <img src="partner.jpeg" alt="Partner 3">
+                </div>
+                <div class="sponsor-item">
+                    <img src="zagreb.jpeg" alt="Partner 4">
+                </div>
+                <div class="sponsor-item">
+                    <img src="zanat.jpeg" alt="Partner 5">
+                </div>
+                <div class="sponsor-item">
+                    <img src="buka.jpeg" alt="Partner 6">
+                </div>
+                <div class="sponsor-item">
+                    <img src="dhoma.jpeg" alt="Partner 7">
+                </div>
+                <div class="sponsor-item">
+                    <img src="hotel.jpeg" alt="Partner 8">
+                </div>
+                <div class="sponsor-item">
+                    <img src="hrvatska.jpeg" alt="Partner 9">
+                </div>
+                <div class="sponsor-item">
+                    <img src="shpdk.jpeg" alt="Partner 10">
+                </div>
+                <div class="sponsor-item">
+                    <img src="shoqta.jpeg" alt="Partner 11">
+                </div>
+                <div class="sponsor-item">
+                    <img src="biznes.jpeg" alt="Partner 12">
+                </div>
+                <div class="sponsor-item">
+                    <img src="venera.jpeg" alt="Partner 13">
+                </div>
+                <div class="sponsor-item">
+                    <img src="gpaz.jpeg" alt="Partner 14">
+                </div>
+                <div class="sponsor-item">
+                    <img src="ccit.jpeg" alt="Partner 15">
+                </div>
+                <div class="sponsor-item">
+                    <img src="grrate.jpeg" alt="Partner 16">
+                </div>
+                <div class="sponsor-item">
+                    <img src="nn.jpeg" alt="Partner 17">
+                </div>
+                <div class="sponsor-item">
+                    <img src="qendrarinore.jpeg" alt="Partner 18">
+                </div>
+                <div class="sponsor-item">
+                    <img src="11 marsi.jpeg" alt="Partner 19">
+                </div>
+                <div class="sponsor-item">
+                    <img src="kompetenca.jpeg" alt="Partner 20">
+                </div>
+                <div class="sponsor-item">
+                    <img src="celina.jpeg" alt="Partner 21">
+                </div>
+                <div class="sponsor-item">
+                    <img src="msim.jpeg" alt="Partner 22">
+                </div>
+                <div class="sponsor-item">
+                    <img src="care.jpeg" alt="Partner 23">
+                </div>
+                <div class="sponsor-item">
+                    <img src="alb.jpeg" alt="Partner 24">
+                </div>
+                <div class="sponsor-item">
+                    <img src="mittel.jpeg" alt="Partner 25">
+                </div>
+                <div class="sponsor-item">
+                    <img src="turk.jpeg" alt="Partner 26">
+                </div>
+                <div class="sponsor-item">
+                    <img src="ulus.jpeg" alt="Partner 27">
+                </div>
+                <div class="sponsor-item">
+                    <img src="shpk.jpeg" alt="Partner 28">
+                </div>
+                <div class="sponsor-item">
+                    <img src="vish.jpeg" alt="Partner 29">
+                </div>
+                <div class="sponsor-item">
+                    <img src="ticaret.jpeg" alt="Partner 30">
+                </div>
+                <div class="sponsor-item">
+                    <img src="Untitled 2.png" alt="Partner 31">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <span class="footer-logo" style="font-weight: 800; font-size: 1.2rem; letter-spacing: 1px;">ODA PRIZRENIT</span>
+
+        <div class="social-links">
+            <a href="https://www.facebook.com/odanzprizrenit" target="_blank" rel="noopener noreferrer"
+                aria-label="Facebook">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                </svg>
+            </a>
+
+            <a href="https://www.instagram.com/odaprizrenit" target="_blank" rel="noopener noreferrer"
+                aria-label="Instagram">
+                <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+            </a>
+        </div>
+
+        <p style="color: rgba(255,255,255,0.7); font-size: 0.9rem;">© 2026 Oda e Ndërmarrësve dhe Zejtarëve të
+            Prizrenit.</p>
+    </footer>
+    <script>
+        // Intersection Observer for Scroll Animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        // Do not unobserve so they can be re-triggered
+                    } else {
+                        // Reset when out of view (optional, but requested for re-triggering)
+                        entry.target.classList.remove('active');
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all elements with reveal classes
+            const revealElements = document.querySelectorAll('.reveal-up, .reveal-scale, .reveal-fade, .reveal-left, .reveal-right');
+            revealElements.forEach(el => observer.observe(el));
+
+            // Add click listeners to nav links
+            document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+
+                    const targetSection = document.querySelector(targetId);
+                    if (targetSection) {
+                        e.preventDefault();
+                        targetSection.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+
+                        // Find all reveal elements in the target section and remove active class
+                        // This forces the intersection observer to re-add it and replay the animation
+                        const elementsToAnimate = targetSection.querySelectorAll('.reveal-up, .reveal-scale, .reveal-fade, .reveal-left, .reveal-right');
+                        elementsToAnimate.forEach(el => el.classList.remove('active'));
+
+                        // Also check if the section itself is a reveal element
+                        if (targetSection.classList.contains('reveal-fade') || targetSection.classList.contains('reveal-up')) {
+                            targetSection.classList.remove('active');
+                        }
+                    }
+                });
+            });
+
+            // Intersection Observer for Video Autoplay
+            const videoObserverOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.5 // Require 50% of the video to be visible before playing
+            };
+
+            const videoObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    const video = entry.target;
+                    if (entry.isIntersecting) {
+                        video.play().catch(e => console.log("Video autoplay blocked by browser settings:", e));
+                    } else {
+                        video.pause();
+                    }
+                });
+            }, videoObserverOptions);
+
+            const promoVideo = document.getElementById('promoVideo');
+            if (promoVideo) {
+                videoObserver.observe(promoVideo);
+            }
+        });
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('navLinks');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+
+            if (window.innerWidth <= 768) {
+                navLinks.classList.toggle('mobile-active');
+                if (navLinks.classList.contains('mobile-active')) {
+                    menuBtn.innerText = '✕'; // Close icon
+                    document.body.style.overflow = 'hidden'; // Prevent scrolling when menu is open
+                } else {
+                    menuBtn.innerText = '☰'; // Hamburger icon
+                    document.body.style.overflow = 'auto'; // Enable scrolling
+                }
+            }
+        }
+
+        const translations = {
+            sq: {
+                // Navigation
+                navLogo: "ODA PRIZRENIT",
+                navRreth: "Rreth Nesh",
+                navVideo: "Video",
+                navDep: "Departamentet",
+                navGaleria: "Galeria",
+                navPartneret: "Partnerët",
+                navVizitoni: "Na Vizitoni",
+
+                // Hero Section
+                heroTag: "Partner i HWK Koblenzit, Gjermani",
+                heroTitle: "Zhvillojmë <span>Zejtarinë</span> <br>dhe Ndërmarrësinë",
+                heroDesc: "Mbrojmë interesat e biznesit dhe fuqizojmë traditën e Zejtarisë.",
+                contactBtn: "Na Kontaktoni",
+
+                // About Section
+                rrethTitle: "Rreth Nesh",
+                odaLabel: "Institucioni",
+                odaTitle: "Oda e Prizrenit",
+                odaDesc: "Oda e Ndërmarrësve dhe Zejtarëve të Prizrenit është një urë lidhëse mes mjeshtërisë tradicionale dhe tregut modern. Ne punojmë për të forcuar rolin e biznesit si një zë i fuqishëm, duke promovuar dialogun me institucionet dhe duke krijuar kushte më të mira për zhvillimin ekonomik.",
+                kryetariLabel: "Kryetari",
+                kryetariTitle: "Msc. Afrim Tejeci",
+                kryetariDesc: "Si kryetar i Odës, Afrim Tejeci është një nga përfaqësuesit më aktivë të komunitetit të biznesit në rajon. Me përvojë shumëvjeçare, ai angazhohet në mbrojtjen e interesave të bizneseve të vogla dhe të mesme si dhe Zejtarëve.",
+
+                // Video Section
+                videoTitle: "Video Promovuese",
+                videoDesc: "Në bashkëpunim me HWK Koblenz (Gjermani) dhe Dhomën Kombëtare të Zejtarisë (Shqipëri), fuqizojmë zejtarët tanë përmes shkëmbimit të përvojave dhe avancimit profesional.",
+
+                // Departments
+                depTitle: "Departamentet Tona",
+                dep1Title: "Gruaja Zejtare",
+                dep1Desc: "Mbështetje dhe fuqizim ekonomik për të gjitha ndërmarrëset gra në qytetin e Prizrenit.",
+                dep2Title: "Rinia Zejtare",
+                dep2Desc: "Inkurajimi i të rinjve për të trashëguar zanatet dhe për të sjellë inovacione teknologjike.",
+
+                // Contact & Sponsors
+                kontaktTitle: "Na Vizitoni",
+                adresaLabel: "Adresa:",
+                telLabel: "Tel:",
+                galeriaTitle: "Galeria",
+                sponsorTitle: "Partnerët",
+
+                // Stats & Scroll
+                statBiznese: "Biznese Aktive",
+                statVite: "Vite Përvojë",
+                statPartner: "Partnerë",
+                scrollText: "Zbulo Më Shumë"
+            },
+            en: {
+                // Navigation
+                navLogo: "CHAMBER OF PRIZREN",
+                navRreth: "About Us",
+                navVideo: "Video",
+                navDep: "Departments",
+                navGaleria: "Gallery",
+                navPartneret: "Partners",
+                navVizitoni: "Visit Us",
+
+                // Hero Section
+                heroTag: "Partner of HWK Koblenz, Germany",
+                heroTitle: "Developing <span>Craftsmanship</span> <br>& Entrepreneurship",
+                heroDesc: "Protecting business interests and empowering the tradition of Craftsmanship.",
+                contactBtn: "Contact Us",
+
+                // About Section
+                rrethTitle: "About Us",
+                odaLabel: "Institution",
+                odaTitle: "Chamber of Prizren",
+                odaDesc: "The Chamber of Entrepreneurs and Craftsmen of Prizren is a bridge between traditional craftsmanship and the modern market. We work to strengthen the role of business as a powerful voice, promoting dialogue with institutions and creating better conditions for economic development.",
+                kryetariLabel: "Chairman",
+                kryetariTitle: "Msc. Afrim Tejeci",
+                kryetariDesc: "As Chairman of the Chamber, Afrim Tejeci is one of the most active representatives of the business community in the region. With years of experience, he is committed to protecting the interests of small and medium businesses and Craftsmen.",
+
+                // Video Section
+                videoTitle: "Promotional Video",
+                videoDesc: "In cooperation with HWK Koblenz (Germany) and the National Chamber of Craft (Albania), we empower our craftsmen through the exchange of experience and professional advancement.",
+
+                // Departments
+                depTitle: "Our Departments",
+                dep1Title: "Women in Craft",
+                dep1Desc: "Support and economic empowerment for all women entrepreneurs crafitswomen in the city of Prizren.",
+                dep2Title: "Youth in Craft",
+                dep2Desc: "Encouraging young people to inherit crafts and bring technological innovations.",
+
+                // Contact & Sponsors
+                kontaktTitle: "Visit Us",
+                adresaLabel: "Address:",
+                telLabel: "Tel:",
+                galeriaTitle: "Gallery",
+                sponsorTitle: "Partners",
+
+                // Stats & Scroll
+                statBiznese: "Active Businesses",
+                statVite: "Years Experience",
+                statPartner: "Partners",
+                scrollText: "Discover More"
+            }
+        };
+
+        let currentLang = 'sq';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'sq' ? 'en' : 'sq';
+            const lang = translations[currentLang];
+
+            // Change HTML lang attribute
+            document.documentElement.lang = currentLang;
+
+            // Update Language Switch Button Text
+            document.getElementById('langBtn').innerText = currentLang === 'sq' ? 'EN' : 'SQ';
+
+            // Navigation
+            document.querySelector('.logo').childNodes[2].nodeValue = lang.navLogo;
+            document.querySelector('a[href="#rreth"]').innerText = lang.navRreth;
+            document.querySelector('a[href="#video"]').innerText = lang.navVideo;
+            document.querySelector('a[href="#departamentet"]').innerText = lang.navDep;
+            document.querySelector('a[href="#galeria"]').innerText = lang.navGaleria;
+            document.querySelector('a[href="#partneret"]').innerText = lang.navPartneret;
+            document.querySelector('.nav-btn').innerText = lang.navVizitoni;
+
+            // Hero Section
+            document.querySelector('.hero-tag').innerText = lang.heroTag;
+            document.querySelector('.hero h1').innerHTML = lang.heroTitle;
+            document.querySelector('.hero p').innerText = lang.heroDesc;
+            document.querySelector('.btn-primary').innerText = lang.contactBtn;
+            document.querySelector('.scroll-text').innerText = lang.scrollText;
+
+            // Content Sections Title
+            document.querySelector('#rreth h2').innerText = lang.rrethTitle;
+            document.querySelector('#departamentet h2').innerText = lang.depTitle;
+            document.querySelector('#video h2').innerText = lang.videoTitle;
+            document.querySelector('#galeriaTitle').innerText = lang.galeriaTitle;
+            document.querySelector('#partneret h2').innerText = lang.sponsorTitle;
+            document.querySelector('#kontakt h2').innerText = lang.kontaktTitle;
+
+            // Cards and Labels mapping
+            const cards = document.querySelectorAll('.card');
+            const labels = document.querySelectorAll('.card-label');
+
+            if (labels.length >= 2 && cards.length >= 2) {
+                // Rreth Nesh Cards
+                labels[0].innerText = lang.odaLabel;
+                cards[0].querySelector('h3').innerText = lang.odaTitle;
+                cards[0].querySelector('p').innerText = lang.odaDesc;
+
+                labels[1].innerText = lang.kryetariLabel;
+                cards[1].querySelector('h3').innerText = lang.kryetariTitle;
+                cards[1].querySelector('p').innerText = lang.kryetariDesc;
+            }
+
+            if (cards.length >= 4) {
+                // Departamentet Cards
+                cards[2].querySelector('h3').innerText = lang.dep1Title;
+                cards[2].querySelector('p').innerText = lang.dep1Desc;
+
+                cards[3].querySelector('h3').innerText = lang.dep2Title;
+                cards[3].querySelector('p').innerText = lang.dep2Desc;
+            }
+
+            // Video desc
+            if (document.querySelector('#video p')) {
+                document.querySelector('#video p').innerText = lang.videoDesc;
+            }
+
+            // Kontakt Address Items
+            const contactListSpans = document.querySelectorAll('.contact-list strong');
+            if (contactListSpans.length >= 2) {
+                contactListSpans[0].innerText = lang.adresaLabel;
+                contactListSpans[1].innerText = lang.telLabel;
+            }
+
+            // Footer Logo
+            document.querySelector('.footer-logo').innerText = lang.navLogo;
+        }
+        function openModal(imgElement) {
+            const modal = document.getElementById("imageModal");
+            const fullImg = document.getElementById("fullImage");
+
+            modal.style.display = "flex";
+            fullImg.src = imgElement.src;
+        }
+
+        function closeModal() {
+            document.getElementById("imageModal").style.display = "none";
+        }
+    </script>
+    <div id="imageModal" class="modal" onclick="closeModal()">
+        <span class="close-modal">&times;</span>
+        <img id="fullImage" src="" alt="Full view">
+    </div>
+</body>
+
+</html>
